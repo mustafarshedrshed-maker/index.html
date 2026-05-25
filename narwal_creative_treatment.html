@@ -1,0 +1,275 @@
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@5/index.css">
+<style>
+:root{--ali:#D35400;--moh:#1F618D;--bg:#0D0D0D;--card:#161616;--txt:#F5F0E8;--muted:#666;--border:rgba(255,255,255,0.07)}
+*{margin:0;padding:0;box-sizing:border-box}
+#wrap{width:100%;height:700px;background:transparent}
+#pres{position:relative;width:100%;height:700px;background:var(--bg);overflow:hidden;direction:rtl;font-family:'Cairo',sans-serif;color:var(--txt)}
+#prog{position:absolute;top:0;right:0;height:3px;background:var(--ali);z-index:20;transition:width .5s ease}
+.slide{position:absolute;inset:0;display:none;flex-direction:column;padding:48px 56px 72px;overflow:hidden}
+.slide.on{display:flex;animation:fu .35s ease}
+@keyframes fu{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+#ctr{position:absolute;bottom:22px;left:56px;font-size:11px;letter-spacing:3px;color:var(--muted);font-family:'Cairo',sans-serif}
+#nav{position:absolute;bottom:14px;right:56px;display:flex;gap:8px;direction:ltr}
+.nb{width:38px;height:38px;border:1px solid var(--border);background:transparent;color:var(--txt);cursor:pointer;font-size:15px;transition:all .2s;font-family:monospace}
+.nb:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.06)}
+.lbl{font-size:10px;letter-spacing:4px;text-transform:uppercase;margin-bottom:18px;font-weight:700}
+.a-lbl{color:var(--ali)}.m-lbl{color:var(--moh)}.g-lbl{color:#D4A017}
+.scroll{overflow-y:auto;flex:1}
+.scroll::-webkit-scrollbar{width:2px}
+.scroll::-webkit-scrollbar-thumb{background:var(--ali)}
+
+.s1{justify-content:center;position:relative}
+.s1::before{content:'';position:absolute;top:-150px;right:-150px;width:500px;height:500px;background:radial-gradient(circle,rgba(211,84,0,.12) 0%,transparent 65%);pointer-events:none}
+.brand{font-size:11px;letter-spacing:5px;color:var(--muted);text-transform:uppercase;margin-bottom:44px;display:flex;align-items:center;gap:14px}
+.brand::after{content:'';flex:1;height:1px;background:var(--border)}
+.h1{font-size:clamp(38px,5.5vw,78px);font-weight:900;line-height:1.05;margin-bottom:20px;max-width:700px}
+.h1 .em{color:var(--ali)}
+.sub{font-size:clamp(16px,2.2vw,26px);font-weight:400;color:rgba(245,240,232,.6);margin-bottom:44px}
+.badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(211,84,0,.35);padding:9px 22px;font-size:13px;color:var(--ali);letter-spacing:2px}
+
+.iq{font-size:clamp(15px,2vw,22px);font-weight:700;line-height:1.7;margin-bottom:28px;padding-right:22px;border-right:4px solid var(--ali);max-width:760px}
+.id{font-size:16px;line-height:2;color:rgba(245,240,232,.72);max-width:660px}
+
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:860px;width:100%}
+.cc{padding:28px 30px;background:var(--card);border-top:3px solid;border-radius:2px}
+.cc.ac{border-color:var(--ali)}.cc.mc{border-color:var(--moh)}
+.ct{font-size:10px;letter-spacing:4px;font-weight:700;margin-bottom:6px}
+.ac .ct,.ac .cn{color:var(--ali)}.mc .ct,.mc .cn{color:var(--moh)}
+.cn{font-size:34px;font-weight:900;margin-bottom:14px}
+.cx{font-size:14px;line-height:1.8;color:rgba(245,240,232,.72)}
+
+.sd{font-size:14px;line-height:2.1;color:rgba(245,240,232,.62);max-width:700px;padding-right:22px;border-right:2px solid var(--border)}
+
+.dl{display:flex;flex-direction:column;gap:20px;padding-bottom:36px}
+.dln{display:flex;flex-direction:column;gap:3px}
+.dn{font-size:10px;letter-spacing:3px;font-weight:700;text-transform:uppercase}
+.dn.a{color:var(--ali)}.dn.m{color:var(--moh)}
+.dt{font-size:18px;font-weight:600;line-height:1.65}
+.dt.a{color:var(--txt)}.dt.m{color:rgba(245,240,232,.85)}
+.note{font-size:12px;color:var(--muted);font-style:italic;padding:6px 14px 6px 0;border-right:1px solid var(--border)}
+
+.fn{position:absolute;bottom:52px;left:28px;font-size:140px;font-weight:900;color:rgba(255,255,255,.025);line-height:1;direction:ltr;pointer-events:none;font-family:monospace}
+.ft{font-size:10px;letter-spacing:4px;color:var(--ali);font-weight:700;margin-bottom:8px;text-transform:uppercase}
+.fh{font-size:clamp(28px,3.8vw,58px);font-weight:900;margin-bottom:24px;line-height:1.1;max-width:680px}
+.fd{font-size:18px;font-weight:600;line-height:1.85;max-width:600px;padding-right:22px;border-right:3px solid var(--ali);color:rgba(245,240,232,.85)}
+.fa{color:var(--ali)}
+.fb{color:var(--moh)}
+
+.tag-final{padding:20px 24px;background:rgba(211,84,0,.09);border-right:3px solid var(--ali);margin-top:10px;border-radius:0}
+.tag-final .ftext{font-size:20px;font-weight:900;line-height:1.45}
+.tag-final .em{color:var(--ali)}
+
+.cta-m{font-size:clamp(28px,4vw,62px);font-weight:900;color:var(--ali);margin-bottom:20px;line-height:1.1;max-width:680px}
+.cta-s{font-size:18px;color:rgba(245,240,232,.55);font-weight:400;margin-top:28px}
+</style>
+
+<div id="wrap">
+<div id="pres">
+<div id="prog"></div>
+
+<div class="slide s1 on">
+  <div class="brand">ناروال — NARWAL — تريتمنت إبداعي</div>
+  <div class="h1">لا تخلي أحد يمسح<br><span class="em">بيك الكاع</span></div>
+  <div class="sub">خلّي ناروال تمسحها!</div>
+  <div class="badge">مدة الإعلان — 30 – 45 ثانية</div>
+</div>
+
+<div class="slide">
+  <div class="lbl a-lbl">الفكرة</div>
+  <div class="scroll">
+    <div class="iq">ناخذ جملة عراقية معروفة تنكال وقت العصبية:<br>"لا أجي أمسح بيك الكاع!"<br>ونقلبها لكوميديا إعلانية:<br>لا تخلي أحد يمسح بيك الكاع… خلّي ناروال تمسحها.</div>
+    <div class="id">علي يكون الشخص "الأخبل الذكي" اللي بدل لا يتعارك، يطلع المكنسة من السيارة، ويبدي يشرح لمحمد بنص الشارع ليش ناروال أحسن منه بمسح الكاع.</div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="lbl a-lbl">الشخصيات</div>
+  <div class="cg">
+    <div class="cc ac">
+      <div class="ct">الشخصية الأولى</div>
+      <div class="cn">علي</div>
+      <div class="cx">الأخبل الذكي — بارد، هادئ، يشرح ليش ناروال أحسن بنص الشارع.</div>
+    </div>
+    <div class="cc mc">
+      <div class="ct">الشخصية الثانية</div>
+      <div class="cn">محمد</div>
+      <div class="cx">جاي معصب من الطبكة — ينزل بعصبية، يضرب البوري، ويتحول تدريجياً.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="lbl a-lbl">المشهد الأول — شارع / موقف سيارات</div>
+  <div class="sd">
+    لقطة عامة على شارع عراقي مزدحم.<br>
+    أكو سيارة طابكة بمكان صعب، وسيارة ثانية جاية تريد تطبّك بنفس المكان.<br>
+    علي ينزل من السيارة، يبقى واقف يم الباب الخلفي مال سيارته، بارد ومبين عليه مو مستعجل.<br>
+    محمد ينزل من السيارة الثانية حيل معصب، يضرب بوري، ويمشي باتجاه علي.
+  </div>
+</div>
+
+<div class="slide">
+  <div class="lbl a-lbl">الحوار — المشهد الأول</div>
+  <div class="scroll">
+    <div class="dl">
+      <div class="dln"><div class="dn m">محمد</div><div class="dt m">شنو تايهها هاي؟<br>صارلي ساعتين أدور على طبكة…<br>تجي إنت تاخذها على الحاضر؟</div></div>
+      <div class="dln"><div class="dn a">علي</div><div class="dt a">ليش الشارع مسجل باسم الوالد وأني ما أدري؟</div></div>
+      <div class="note">محمد يضرب على بونيد السيارة بعصبية:</div>
+      <div class="dln"><div class="dn m">محمد</div><div class="dt m">دطلع سيارتك منا…<br>لا أجي أمسح بيك الكاع!</div></div>
+      <div class="note">لحظة صمت. علي يباوع عليه باستغراب، وببرود غريب، كأنه سمع كلمة "مسح" وتحمّس.</div>
+      <div class="dln"><div class="dn a">علي</div><div class="dt a">تمسح بيّه الكاع؟<br>ليش قابل اني ناروال!</div></div>
+      <div class="dln"><div class="dn m">محمد</div><div class="dt m">شنو؟</div></div>
+      <div class="note">علي يفتح الباب الخلفي بسرعة، أو الصندوق، ويطلع مكنسة ناروال كأنه مطلع سلاح سري. يمسكها بنص الشارع، والسيارات واقفة، والناس تباوع.</div>
+      <div class="dln"><div class="dn a">علي</div><div class="dt a">إذا على المسح… ناروال أحسن مني ومنك.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="lbl a-lbl">المشهد الثاني — علي يتحول إلى مقدم إعلان بنص الشارع</div>
+  <div class="scroll">
+    <div class="dl">
+      <div class="note">علي يرفع ناروال باتجاه الكاميرا.</div>
+      <div class="dln"><div class="dn a">علي</div><div class="dt a">هاي اذكي مكنسة بالعراق!</div></div>
+      <div class="note">محمد بعده معصب بس بدا يستمع.</div>
+      <div class="dln"><div class="dn m">محمد</div><div class="dt m">أني جاي اتعارك وايك مو أشتري مكنسة.</div></div>
+      <div class="dln"><div class="dn a">علي</div><div class="dt a">إي أدري بس اسمع، لأن واضح المسح عندك ضعيف وتريد تمسح بيه!</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" style="position:relative">
+  <div class="fn">١</div>
+  <div class="ft">FlowWash — المسح القوي</div>
+  <div class="fh">المسح القوي</div>
+  <div class="fd"><span class="fa">علي:</span><br>بيها نظام FlowWash…<br>مسّاحة حزام دوّار، تنظّف نفسها بنفسها وبمي دافي على شرط.</div>
+</div>
+
+<div class="slide" style="position:relative">
+  <div class="fn">٢</div>
+  <div class="ft">EdgeReach — الحواف والزوايا</div>
+  <div class="fh">الحواف والزوايا</div>
+  <div class="fd"><span class="fa">علي:</span><br>وتعرف توصل للحواف بتقنية EdgeReach…<br>يعني حتى الزاوية اللي إنت لو تمسحها، تخلي نصها وصخ<br>هي توصللها بدقة.</div>
+</div>
+
+<div class="slide" style="position:relative">
+  <div class="fn">٣</div>
+  <div class="ft">Carpet Mode — السجاد</div>
+  <div class="fh">السجاد</div>
+  <div class="fd"><span class="fa">علي:</span><br>وترتفع حتى 12 ملم حتى تعبر السجاد.<br>و عدها إله أربع أوضاع:<br>تتجنبه، تعبره، تقوي الشفط عليه، أو تكنس وتمسح سوه.<br>يعني حتى السجاد تتعامل وياه أحسن من تعاملك ويا الطبكة.</div>
+</div>
+
+<div class="slide" style="position:relative">
+  <div class="fn">٤</div>
+  <div class="ft">DualFlow — ضد التشابك</div>
+  <div class="fh">الكنس بدون تشابك</div>
+  <div class="scroll">
+    <div class="note" style="margin-bottom:14px">علي يشيل شعرة أو خيط من هدومه / أو يطلع شعر من الأرض.</div>
+    <div class="fd"><span class="fa">علي:</span><br>وعندها نظام DualFlow ضد التشابك.<br>فرشاة عائمة، وفرشاة جانبية تفك التشابك وحدها.<br>يعني شعر، خيوط، وبر حيوانات ما تتورط بيهن.</div>
+  </div>
+</div>
+
+<div class="slide" style="position:relative">
+  <div class="fn">٥</div>
+  <div class="ft">dToF LiDAR — الذكاء الاصطناعي</div>
+  <div class="fh">تتجنب العوائق</div>
+  <div class="scroll">
+    <div class="dl">
+      <div class="fd" style="margin-bottom:4px"><span class="fa">علي:</span><br>وبالمناسبة… هاي ما تصدم بكلشي مثل بعض السواق.<br>بيها كاميرتين ذكيات، وذكاء اصطناعي، وليزر dToF LiDAR.<br>تتعرف على أكثر من 200 جسم.</div>
+      <div class="dln"><div class="dn m">محمد</div><div class="dt m">يعني تعرفني؟</div></div>
+      <div class="dln"><div class="dn a">علي</div><div class="dt a">إذا تعتبر نفسك طسة<br>فاحتمال اي.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" style="position:relative">
+  <div class="fn">٦</div>
+  <div class="ft">22,000 Pascal — قوة الشفط</div>
+  <div class="fh">قوة الشفط</div>
+  <div class="scroll">
+    <div class="dl">
+      <div class="note">علي يقرب من الكاميرا بثقة.</div>
+      <div class="fd"><span class="fa">علي:</span><br>وقوة الشفط<br>22,000 باسكال.<br>يعني إذا ابن اختك الوكح يمشي يمها ممكن تشفطة.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" style="position:relative">
+  <div class="fn">٧</div>
+  <div class="ft">Self-Maintenance — الصيانة الذاتية</div>
+  <div class="fh">الصيانة الذاتية</div>
+  <div class="scroll">
+    <div class="dl">
+      <div class="note">علي يرجع يرفعها أو يأشر على المحطة.</div>
+      <div class="fd" style="margin-bottom:4px"><span class="fa">علي:</span><br>وما تتعبك هي تخدم نفسها بنفسها.<br>تغسل بمي حار و تجفف نفسها بهواء دافئ بدرجة 40،<br>وتجمع التراب لحد 120 يوم لأن عدها محطة خاصة بيها.</div>
+      <div class="dln"><div class="dn m">محمد</div><div class="dt m">120 يوم؟</div></div>
+      <div class="dln"><div class="dn a">علي</div><div class="dt a">إي يعني أطول من صبرك على الطبكة.</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" style="position:relative">
+  <div class="fn">٨</div>
+  <div class="ft">Voice Control — التحكم الذكي</div>
+  <div class="fh">التحكم الذكي</div>
+  <div class="scroll">
+    <div class="dl">
+      <div class="note">علي يطلع موبايله ويفتح التطبيق.</div>
+      <div class="fd" style="margin-bottom:4px"><span class="fa">علي:</span><br>ومن الموبايل تحددلها وين تنظف وهي تنظف.<br>تتبع الخريطة وتشتغل بصوت هادئ ما تصيح مثلك</div>
+      <div class="note">محمد يقرب يشوف الموبايل.</div>
+      <div class="fd"><span class="fa">علي:</span><br>وبيها تحكم صوتي…<br>تشتغل ويا Siri و Alexa و Google Assistant،<br>وبيها مساعد صوتي Hey Nawa، وحتى NarGPT.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide" style="position:relative">
+  <div class="fn">٩</div>
+  <div class="ft">Battery — البطارية</div>
+  <div class="fh">البطارية</div>
+  <div class="scroll">
+    <div class="dl">
+      <div class="fd"><span class="fa">علي:</span><br>والبطارية توصل تشغيل لحد 190 دقيقة.<br>يعني تظل تنظف وإنت بعدك تفكر وين تطبّك.</div>
+      <div class="note">Up to 190 min — لقطة حركة مستمرة للروبوت.</div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="lbl a-lbl">النهاية</div>
+  <div class="scroll">
+    <div class="dl">
+      <div class="note">محمد صار هادئ شوي، يباوع على ناروال، بعدها يباوع على علي.</div>
+      <div class="dln"><div class="dn m">محمد</div><div class="dt m">يعني هاي تمسح الكاع أحسن مني؟</div></div>
+      <div class="dln"><div class="dn a">علي</div><div class="dt a">أحسن منك، وأهدأ منك، وما تسوي مشاكل.</div></div>
+      <div class="note">محمد يسكت.</div>
+      <div class="dln"><div class="dn a">علي</div><div class="dt a">فـ لا تخلي أحد يمسح بيك الكاع…<br>خلّي ناروال تمسحها.</div></div>
+      <div class="tag-final">
+        <div class="ftext">لا تخلي أحد يمسح بيك الكاع<br><span class="em">خلّي ناروال تمسحها!</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide">
+  <div class="lbl g-lbl">Call To Action</div>
+  <div class="cta-m">جرّب ناروال اليوم…<br>و أمسح بيها الكاع.</div>
+  <div class="cta-s">ناروال — أذكى مكنسة بالعراق</div>
+</div>
+
+<div id="ctr">01 / 17</div>
+<div id="nav">
+  <button class="nb" id="pv">←</button>
+  <button class="nb" id="nx">→</button>
+</div>
+</div>
+</div>
+
+<script>
+const sl=document.querySelectorAll('.slide'),tot=sl.length;let cur=0;
+function go(n){sl[cur].classList.remove('on');cur=Math.max(0,Math.min(tot-1,n));sl[cur].classList.add('on');document.getElementById('ctr').textContent=String(cur+1).padStart(2,'0')+' / '+String(tot).padStart(2,'0');document.getElementById('prog').style.width=((cur+1)/tot*100)+'%'}
+document.getElementById('nx').onclick=()=>go(cur+1);
+document.getElementById('pv').onclick=()=>go(cur-1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='ArrowUp')go(cur-1)});
+go(0);
+</script>
